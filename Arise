@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta Solo Leveling</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #0a0a0a, #000);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      color: #7f5af0;
+      text-shadow: 0 0 15px #7f5af0;
+    }
+    .wheel {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 8px solid #7f5af0;
+      overflow: hidden;
+      transition: transform 6s ease-out;
+    }
+    .segment {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 0%;
+      background: #1f1f1f;
+      border: 1px solid #7f5af0;
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      margin-top: 20px;
+      background: #7f5af0;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #9b84f8;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #7f5af0;
+      text-shadow: 0 0 10px #7f5af0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="title">Etapa 1: Raza</h1>
+    <div class="wheel" id="wheel"></div>
+    <button id="spin">Girar</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const etapas = [
+      { titulo: 'Etapa 1: Raza', opciones: ['Humano', 'Orco', 'Elfo', 'Demonio', 'Bestia', 'No Muerto'] },
+      { titulo: 'Etapa 2: Clase', opciones: ['Guerrero', 'Mago', 'Asesino', 'Hechicero', 'Tanque', 'Cazador'] },
+      { titulo: 'Etapa 3: Fuerza/Velocidad/IQ', opciones: ['Fuerza +10', 'Fuerza +20', 'Velocidad +10', 'Velocidad +20', 'IQ +10', 'IQ +20'] },
+      { titulo: 'Etapa 4: Jugador o No Jugador', opciones: ['Jugador', 'No Jugador'] },
+      { titulo: 'Etapa 5: Monarca', opciones: ['Monarca de las Sombras', 'Monarca del Fuego', 'Monarca de la Destrucción', 'Monarca del Tiempo', 'Monarca de las Bestias'] },
+      { titulo: 'Etapa 6: Arma', opciones: ['Espada', 'Lanza', 'Dagas', 'Guadaña', 'Bastón', 'Arco'] },
+      { titulo: 'Etapa 7: Dominio de Armas', opciones: ['Bajo', 'Medio', 'Alto', 'Maestro'] },
+      { titulo: 'Etapa 8: Rango del Cazador', opciones: ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] }
+    ];
+
+    let etapaActual = 0;
+
+    const wheel = document.getElementById('wheel');
+    const title = document.getElementById('title');
+    const result = document.getElementById('result');
+    const spinBtn = document.getElementById('spin');
+
+    function crearRuleta(opciones) {
+      wheel.innerHTML = '';
+      const total = opciones.length;
+      const angleStep = 360 / total;
+      opciones.forEach((op, i) => {
+        const segment = document.createElement('div');
+        segment.className = 'segment';
+        segment.style.transform = `rotate(${i * angleStep}deg) skewY(${90 - angleStep}deg)`;
+        segment.innerHTML = `<span style="transform: skewY(-${90 - angleStep}deg) rotate(${angleStep / 2}deg); display:block;">${op}</span>`;
+        wheel.appendChild(segment);
+      });
+    }
+
+    function girarRuleta() {
+      const opciones = etapas[etapaActual].opciones;
+      const randomIndex = Math.floor(Math.random() * opciones.length);
+      const rotation = 3600 + (360 / opciones.length) * randomIndex;
+      wheel.style.transform = `rotate(${rotation}deg)`;
+
+      setTimeout(() => {
+        result.textContent = `Resultado: ${opciones[randomIndex]}`;
+        etapaActual++;
+        if (etapaActual < etapas.length) {
+          setTimeout(() => {
+            title.textContent = etapas[etapaActual].titulo;
+            result.textContent = '';
+            crearRuleta(etapas[etapaActual].opciones);
+          }, 2000);
+        } else {
+          title.textContent = '¡Has completado tu personaje!';
+          spinBtn.disabled = true;
+        }
+      }, 6000);
+    }
+
+    spinBtn.addEventListener('click', girarRuleta);
+    crearRuleta(etapas[0].opciones);
+  </script>
+</body>
+</html>
